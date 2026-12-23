@@ -1,0 +1,31 @@
+Scene,Mode,Start,Hit,Seconds,InBand
+Room,Clean,0.4,False,60.0,0.9533333333333334
+Room,Clean,0.55,False,60.0,1.0
+Room,Clean,0.7,False,60.0,1.0
+Room,Clean,0.85,False,60.0,1.0
+Room,Clean,1.0,False,60.0,0.9833333333333333
+Room,Front lost,0.4,True,17.5,0.5314285714285715
+Room,Front lost,0.55,True,13.0,0.9923076923076923
+Room,Front lost,0.7,True,13.0,0.9923076923076923
+Room,Front lost,0.85,True,13.0,0.9923076923076923
+Room,Front lost,1.0,True,28.8,0.4166666666666667
+Room,Left lost,0.4,False,60.0,0.95
+Room,Left lost,0.55,False,60.0,1.0
+Room,Left lost,0.7,False,60.0,1.0
+Room,Left lost,0.85,False,60.0,1.0
+Room,Left lost,1.0,False,60.0,0.9833333333333333
+Pillar,Clean,0.4,False,60.0,0.87
+Pillar,Clean,0.55,False,60.0,0.915
+Pillar,Clean,0.7,False,60.0,0.9066666666666666
+Pillar,Clean,0.85,False,60.0,0.91
+Pillar,Clean,1.0,False,60.0,0.8916666666666667
+Pillar,Front lost,0.4,True,6.5,0.5692307692307692
+Pillar,Front lost,0.55,True,5.0,1.0
+Pillar,Front lost,0.7,True,5.0,1.0
+Pillar,Front lost,0.85,True,5.0,0.98
+Pillar,Front lost,1.0,True,6.9,0.4492753623188406
+Pillar,Left lost,0.4,True,10.700000000000001,0.6074766355140186
+Pillar,Left lost,0.55,True,10.600000000000001,0.8962264150943396
+Pillar,Left lost,0.7,True,10.600000000000001,0.8962264150943396
+Pillar,Left lost,0.85,True,10.700000000000001,0.8878504672897196
+Pillar,Left lost,1.0,True,10.9,0.7889908256880734

@@ -1,0 +1,11 @@
+outputs/
+*.zip
+*.npz
+.venv/
+__pycache__/
+.ruff_cache/
+.env*
+.kaggle/
+kaggle.json
+.ipynb_checkpoints/
+*.log

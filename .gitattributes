@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.data -text
+*.gif binary
+*.png binary
+*.data -diff
