@@ -1,6 +1,14 @@
-# Robotics Lab · 移动机器人规划、感知与视觉
+# Robotics Lab · Python 移动机器人路径规划与视觉识别
 
 [English](README.en.md) · [运行指南](#本地运行) · [数据与引用](SOURCES.md) · [实验结果](results/)
+
+用 Python 对比 A*、Dijkstra 和 RRT 如何绕过同一组障碍，再探索沿墙导航中的测距故障和 GTSRB 交通标志识别。
+
+[播放搜索动画](assets/planners.gif) · [查看导航仿真](assets/navigation.gif) · [查看限速牌误判](assets/errors.png)
+
+![三种路径规划算法对比](assets/planners-preview.png)
+
+图中 A* 和 Dijkstra 找到相同长度的路线，A* 少扩展了 331 个网格。RRT 展示随机种子 0 找到的第一条路线，采样次数和网格扩展数的含义不同。
 
 **在同一张地图上，给机器人更多朝向终点的机会，能更快找到路径吗？** 在交错挡板场景中，RRT 每次以 10% 的概率直接采样终点，400 次尝试内有 23/30 次成功。把概率改为 60%，同样的预算下变成 0/30。把预算增加到 1,200 次后，这一组又有 30/30 次成功。
 

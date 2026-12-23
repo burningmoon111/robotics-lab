@@ -1,8 +1,14 @@
-# Robotics Lab
+# Robotics Lab · Python Path Planning and Robot Vision
 
 [中文](README.md) · [Data and attribution](SOURCES.md)
 
-![Three planners on an obstacle course](assets/planners.gif)
+Compare A*, Dijkstra and RRT on the same map. Explore wall following under sensor failure and GTSRB traffic sign recognition under blur and low resolution.
+
+[Watch the search](assets/planners.gif) · [Replay a sensor fault](assets/navigation.gif) · [Inspect sign errors](assets/errors.png)
+
+![Python path planning with Dijkstra, A* and RRT](assets/planners-preview.png)
+
+A* expanded 331 fewer cells than Dijkstra at the same path cost. The RRT panel shows the first solution for seed 0. Sample counts and grid expansions measure different operations.
 
 How do obstacles, faulty measurements and low resolution affect robot decisions? The experiments below run on CPU with Python 3.13. All commands start at the repository root.
 
