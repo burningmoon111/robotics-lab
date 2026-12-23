@@ -1,5 +1,7 @@
 # Robotics Lab · Python Path Planning and Robot Vision
 
+**[Live demo · Draw a map and compare A*, Dijkstra and RRT](https://burningmoon111.github.io/robotics-lab/)**
+
 [中文](README.md) · [Data and attribution](SOURCES.md)
 
 Compare A*, Dijkstra and RRT on the same map. Explore wall following under sensor failure and GTSRB traffic sign recognition under blur and low resolution.

@@ -1,5 +1,7 @@
 # Robotics Lab · Python 移动机器人路径规划与视觉识别
 
+**[在线体验 · 绘制地图并对比 A*、Dijkstra 和 RRT](https://burningmoon111.github.io/robotics-lab/)**
+
 [English](README.en.md) · [运行指南](#本地运行) · [数据与引用](SOURCES.md) · [实验结果](results/)
 
 用 Python 对比 A*、Dijkstra 和 RRT 如何绕过同一组障碍，再探索沿墙导航中的测距故障和 GTSRB 交通标志识别。

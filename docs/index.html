@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>路径规划实验室 · A* / Dijkstra / RRT | Robotics Lab</title>
+<meta name="description" content="在浏览器中绘制地图，比较 A*、Dijkstra 和 RRT 的寻路动画、路径长度、搜索量与耗时。Interactive robot path planning visualizer.">
+<meta name="theme-color" content="#0c1015">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="planners.js"></script><script defer src="app.js"></script></head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="./"><img src="mark.svg" alt="">Robotics Lab</a><span class="by">/ &nbsp; burningmoon111</span><span class="sp"></span><button id="help" data-icon="help">操作指南</button><a class="github" data-icon="github" href="https://github.com/burningmoon111/robotics-lab" target="_blank" rel="noopener">GitHub</a></div></header>
+<main class="wrap">
+<div class="intro"><div><div class="eyebrow"><i></i> MOTION PLANNING &nbsp;/&nbsp; 01</div><h1>路径规划实验室</h1></div><p>画出障碍，移动起终点，看看三种算法如何找到出路。</p></div>
+<div class="workspace">
+<section class="map card">
+<div class="tools">
+<label class="picker"><span data-icon="map"></span><select id="preset" aria-label="地图场景"><option>仓库通道</option><option>交错挡板</option><option>凹形陷阱</option><option>随机街区</option><option>空白地图</option></select><span data-icon="down"></span></label>
+<div class="modes"><button data-mode="draw" data-icon="pen" class="sel">画墙</button><button data-mode="erase" data-icon="erase">擦除</button><button data-mode="start" data-icon="start">起点</button><button data-mode="goal" data-icon="flag">终点</button></div>
+<span class="sp"></span><button data-icon="trash" id="clear" aria-label="清空障碍" title="清空障碍"></button>
+</div>
+<div class="stage"><canvas id="map" width="1200" height="750" aria-label="交互式路径地图，可拖动蓝色起点和橙色终点"></canvas>
+</div>
+<div class="legend"><span id="status" role="status"></span><span><i class="circle"></i>起点</span><span><i class="orange"></i>终点</span><span><i></i>障碍物</span><span><i class="area"></i>搜索范围</span><span><i class="line"></i>规划路径</span></div>
+</section>
+<aside class="card">
+<div class="head"><h2 data-icon="tune">实验设置</h2><button id="reset" data-icon="reset">重置</button></div>
+<div class="config">
+<h3>规划算法</h3><div class="tabs"><button class="sel" data-alg="0">A*</button><button data-alg="1">Dijkstra</button><button data-alg="2">RRT</button></div>
+<p id="desc"></p>
+<label class="row" for="speed">播放速度 <output id="rate"></output></label>
+<input type="range" id="speed" min="0" max="5" value="2" aria-label="播放速度">
+<div id="rrt" hidden><label class="row" for="bias">目标采样概率 <output id="percent"></output></label><input id="bias" type="range" min="0" max="100" step="5" value="10"><div class="row"><label>尝试上限<input type="number" min="1" max="5000" id="budget" value="1200"></label><label>随机种子<input type="number" min="0" max="99999" id="seed" value="7"></label></div></div>
+<label class="row switch">显示搜索过程<input id="explore" type="checkbox" checked></label>
+<div class="live"><div><span id="kind"></span><strong id="seen"></strong></div><div><span>路径长度</span><strong id="length"></strong></div></div></div>
+<div class="actions"><div class="runrow"><button id="play"></button><button id="step" title="单步执行" aria-label="单步执行" data-icon="step"></button></div>
+<button id="compare" data-icon="bars">对比三种算法</button></div></aside>
+</div>
+<section class="results card" id="results"><div class="head"><h2 data-icon="bars">实验结果</h2><span id="summary"></span></div>
+<div class="scroll"><table><thead><tr><th>算法</th><th>状态</th><th>路径长度</th><th>搜索量</th><th>计算耗时</th><th>回放</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="note">长度单位为格。A* 与 Dijkstra 统计扩展格数，RRT 统计采样次数。耗时仅含本机计算，短时测量会有波动。</div></section>
+<footer><span>Robotics Lab &nbsp; / &nbsp; 2026</span><a href="https://www.kaggle.com/code/burnmoon/path-planning-a-star-dijkstra-and-rrt" target="_blank" rel="noopener">Kaggle 实验笔记 ↗</a><a href="https://github.com/burningmoon111/robotics-lab/blob/main/lab/planners.py" target="_blank" rel="noopener">Python 源码 ↗</a></footer>
+</main>
+<dialog id="guide"><form method="dialog"><button aria-label="关闭">✕</button></form>
+<h2>如何做一次实验</h2><p>选择场景，按住鼠标或手指绘制障碍。直接拖动起终点，或选中「起点」「终点」后点选空格。切换场景会替换自定义地图。</p>
+<p>选算法后点击运行。空格键播放或暂停，右方向键单步推进。重置可恢复当前预设和默认参数。动画按搜索进度播放，不代表真实计算速度。</p>
+<h3>试一试</h3><p>切换到「交错挡板」和 RRT，把目标采样概率设为 100%，再降到 10%。总朝向终点采样时，树可能一直被第一堵墙挡住。</p>
+<p>三种方法都采用质点模型，禁止穿墙或擦角。网格算法沿八个方向移动；RRT 可跨格连线，扩展步长约 5 格。耗尽预算只说明本轮没找到路线。</p>
+<p>浏览器演示使用独立地图和随机数生成器，数值会与 Python 实验不同。</p></dialog>
+</body></html>
