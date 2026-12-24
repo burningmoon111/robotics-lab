@@ -72,3 +72,8 @@ dialog{padding:26px;width:min(450px,92vw);color:white;overflow:auto}dialog::back
 @media(max-width:1150px){.legend{gap:2%;font-size:12px}.legend span{gap:4px}.config{padding-bottom:0}}
 @media(max-width:680px){.legend{flex-wrap:wrap;gap:8px 4%;padding:10px 12px;justify-content:center;font-size:11px}#status{width:100%;margin:auto;text-align:center;justify-content:center}.actions{padding-top:14px}.live{margin-top:14px}.live strong{font-size:17px}.results .head{padding:0 10px}.results h2{font-size:15px}td,th{padding:10px 4px;font-size:11px}td:nth-child(2),td button{font-size:11px}#summary{font-size:10px}.scroll{padding:0 4px}}
 @media(max-width:370px){.bar{gap:2px}.brand{font-size:15px}#help svg,.github svg{display:none}.legend{gap:7px 2%}}
+.traffic{margin:18px 0 0;color:var(--muted);font-size:13px}
+.traffic summary{cursor:pointer;font-variant-numeric:tabular-nums;width:fit-content;max-width:100%}
+.traffic summary:hover,.traffic a{color:var(--lime)}
+.traffic p{margin:8px 0;line-height:1.8}
+.traffic a{display:inline}

@@ -5,7 +5,7 @@
 <meta name="description" content="在浏览器中绘制地图，比较 A*、Dijkstra 和 RRT 的寻路动画、路径长度、搜索量与耗时。Interactive robot path planning visualizer.">
 <meta name="theme-color" content="#0c1015">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
-<script defer src="planners.js"></script><script defer src="app.js"></script></head>
+<script defer src="planners.js"></script><script defer src="app.js"></script><script defer src="visits.js"></script></head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="./"><img src="mark.svg" alt="">Robotics Lab</a><span class="by">/ &nbsp; burningmoon111</span><span class="sp"></span><button id="help" data-icon="help">操作指南</button><a class="github" data-icon="github" href="https://github.com/burningmoon111/robotics-lab" target="_blank" rel="noopener">GitHub</a></div></header>
 <main class="wrap">
@@ -37,6 +37,11 @@
 <section class="results card" id="results"><div class="head"><h2 data-icon="bars">实验结果</h2><span id="summary"></span></div>
 <div class="scroll"><table><thead><tr><th>算法</th><th>状态</th><th>路径长度</th><th>搜索量</th><th>计算耗时</th><th>回放</th></tr></thead><tbody id="rows"></tbody></table></div>
 <div class="note">长度单位为格。A* 与 Dijkstra 统计扩展格数，RRT 统计采样次数。耗时仅含本机计算，短时测量会有波动。</div></section>
+<details class="traffic">
+<summary id="counts">正在读取访客统计…</summary>
+<p>站点访客按浏览器本地标记估算，覆盖本站域名。清除数据或更换设备可能重复计入。本页浏览含刷新。统计自接入后开始，无法识别真实人数。</p>
+<p>统计由 <a href="https://www.vercount.one/" rel="noopener noreferrer" target="_blank">Vercount</a> 提供。请求包含固定页面地址和首次访问标记，服务商也可见网络地址。<a href="./#stats" target="_blank" rel="noopener">只查看统计，不增加计数 ↗</a></p>
+</details>
 <footer><span>Robotics Lab &nbsp; / &nbsp; 2026</span><a href="https://www.kaggle.com/code/burnmoon/path-planning-a-star-dijkstra-and-rrt" target="_blank" rel="noopener">Kaggle 实验笔记 ↗</a><a href="https://github.com/burningmoon111/robotics-lab/blob/main/lab/planners.py" target="_blank" rel="noopener">Python 源码 ↗</a></footer>
 </main>
 <dialog id="guide"><form method="dialog"><button aria-label="关闭">✕</button></form>
