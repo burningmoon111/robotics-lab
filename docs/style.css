@@ -77,3 +77,10 @@ dialog{padding:26px;width:min(450px,92vw);color:white;overflow:auto}dialog::back
 .traffic summary:hover,.traffic a{color:var(--lime)}
 .traffic p{margin:8px 0;line-height:1.8}
 .traffic a{display:inline}
+
+.support,.support nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.support{margin-top:18px;padding:20px;justify-content:space-between}
+.support p{margin:5px 0 0;color:var(--muted)}
+.support a{min-height:44px;padding:8px 14px;border-radius:9px;border:1px solid #485a42;color:var(--lime)}
+.support a:first-child,.support a:hover{background:var(--lime);color:var(--bg)}
+@media(max-width:540px){.support nav,.support a{width:100%}}
